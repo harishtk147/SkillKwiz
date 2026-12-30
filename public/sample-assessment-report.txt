@@ -1,0 +1,10 @@
+SkillKwiz Sample Assessment Report
+
+This is a demonstration download for the website assessment task.
+
+Candidate: Sample Candidate
+Skills assessed: C#, Java, SQL
+Percentile score: 85
+Location: Bangalore
+
+This sample is not an official candidate report.
