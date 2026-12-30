@@ -8,6 +8,7 @@ interface CarouselSlide {
   title: string;
   description: string;
   backgroundImage: string;
+  titlePosition: "left" | "center";
 }
 
 const slides: CarouselSlide[] = [
@@ -15,21 +16,25 @@ const slides: CarouselSlide[] = [
     title: "Skill Assessment",
     description: "Evaluate your knowledge with our comprehensive skill tests",
     backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
+    titlePosition: "left",
   },
   {
     title: "Quiz Excellence",
     description: "Interactive quizzes designed by industry experts",
     backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
+    titlePosition: "left",
   },
   {
     title: "Learning Journey",
     description: "Continuous improvement through personalized feedback",
     backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
+    titlePosition: "left",
   },
   {
     title: "Hiring Simplified",
     description: "Connect verified skills with the right opportunities",
     backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
+    titlePosition: "center",
   },
 ];
 
@@ -57,21 +62,31 @@ export default function LetterCarousel() {
             aria-hidden={index !== currentSlide}
             className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${index === currentSlide ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}
           >
-            <div className="absolute inset-x-0 top-[86px] z-10 px-12 text-center sm:top-[100px]">
+            <div
+              className={`absolute inset-x-0 top-[130px] z-10 px-4 sm:top-[145px] sm:px-5 ${
+                slide.titlePosition === "center" ? "text-center" : "text-left"
+              }`}
+            >
               <h1 className="bg-gradient-to-r from-[#3268d7] via-[#7f8a83] to-[#efbd22] bg-clip-text text-3xl font-bold text-transparent sm:text-4xl md:text-5xl">
                 {slide.title}
               </h1>
-              <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600 sm:text-base">{slide.description}</p>
+              <p
+                className={`mt-2 max-w-xl text-sm text-slate-600 sm:text-base ${
+                  slide.titlePosition === "center" ? "mx-auto" : "ml-0"
+                }`}
+              >
+                {slide.description}
+              </p>
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 top-[150px] sm:top-[165px]">
+            <div className="absolute inset-x-0 bottom-0 top-[155px] sm:top-[170px]">
               <Image
                 src={slide.backgroundImage}
                 alt={`${slide.title} banner artwork`}
                 fill
                 sizes="100vw"
                 priority={index === 0}
-                className="object-contain object-center"
+                className="object-cover object-center"
               />
             </div>
           </div>
