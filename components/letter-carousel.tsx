@@ -55,7 +55,7 @@ export default function LetterCarousel() {
 
   return (
     <section aria-label="SkillKwiz highlights" aria-roledescription="carousel" className="relative w-full overflow-hidden bg-white">
-      <div className="relative mx-auto h-[100svh] min-h-[600px] max-h-[920px] w-full">
+      <div className="relative mx-auto h-[100svh] w-full">
         {slides.map((slide, index) => (
           <div
             key={slide.title}
@@ -79,7 +79,7 @@ export default function LetterCarousel() {
               </p>
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 top-[155px] sm:top-[170px]">
+            <div className="absolute inset-0">
               <Image
                 src={slide.backgroundImage}
                 alt={`${slide.title} banner artwork`}
